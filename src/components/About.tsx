@@ -12,7 +12,13 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           
           {/* Left Column: Story Layout */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="lg:col-span-7 flex flex-col justify-center"
+          >
             <div className="flex items-center gap-2 mb-4">
               <span className="w-10 h-[1px] bg-[#F4B400]" />
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#F4B400] font-bold">
@@ -62,20 +68,28 @@ export default function About() {
             </div>
 
             <div className="mt-10 self-start">
-              <a 
+              <motion.a 
+                whileHover={{ scale: 1.03, x: 2 }}
+                whileTap={{ scale: 0.98 }}
                 href="#booking" 
-                className="inline-flex items-center gap-2 group text-xs uppercase font-mono font-bold tracking-widest text-[#F4B400] hover:text-white transition-colors duration-300"
+                className="inline-flex items-center gap-2 group text-xs uppercase font-mono font-bold tracking-widest text-[#F4B400] hover:text-white transition-colors duration-300 focus:outline-none"
               >
                 Let&apos;s Design Your Story 
                 <ArrowRight className="w-4 h-4 text-[#F4B400] group-hover:translate-x-2 transition-transform duration-300" />
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Premium Collage Frame */}
           <div className="lg:col-span-5 relative flex justify-center items-center">
             {/* Main large printed photo frame */}
-            <div className="relative w-full max-w-[360px] aspect-[3/4] z-10 p-2.5 bg-[#120D1A] border-2 border-[#241338] shadow-2xl rounded">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 40 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+              className="relative w-full max-w-[360px] aspect-[3/4] z-10 p-2.5 bg-[#120D1A] border-2 border-[#241338] shadow-2xl rounded"
+            >
               <picture>
                 <img 
                   src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=700" 
@@ -85,10 +99,17 @@ export default function About() {
               </picture>
               {/* Outer decorative light glare */}
               <div className="absolute inset-x-2.5 inset-y-2.5 border border-white/10 pointer-events-none hover:border-white/20 transition-colors" />
-            </div>
+            </motion.div>
 
             {/* Overlaid second offset frame */}
-            <div className="absolute -bottom-8 -left-6 sm:-left-12 w-[180px] sm:w-[220px] aspect-square z-20 p-2 bg-[#1C1726] border border-[#F4B400]/40 shadow-2xl rounded rotate-[-6deg] hover:rotate-0 transition-transform duration-500">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9, rotate: -15, y: 50 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: -6, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.9, ease: "easeOut", delay: 0.4 }}
+              whileHover={{ rotate: 0, scale: 1.04, y: -5 }}
+              className="absolute -bottom-8 -left-6 sm:-left-12 w-[180px] sm:w-[220px] aspect-square z-20 p-2 bg-[#1C1726] border border-[#F4B400]/40 shadow-2xl rounded hover:shadow-[#F4B400]/10 transition-transform duration-300"
+            >
               <picture>
                 <img 
                   src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=500" 
@@ -97,12 +118,19 @@ export default function About() {
                 />
               </picture>
               <div className="absolute inset-2 border border-white/15 pointer-events-none" />
-            </div>
+            </motion.div>
 
             {/* Little aesthetic sticker overlay */}
-            <div className="absolute -top-6 -right-4 z-20 bg-[#F4B400] text-[#0B0B0B] px-3.5 py-1.5 rounded-sm font-mono text-[9px] uppercase font-extrabold tracking-widest shadow-xl rotate-[12deg] select-none">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.5, rotate: -20 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 12 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.6 }}
+              whileHover={{ scale: 1.1, rotate: 15 }}
+              className="absolute -top-6 -right-4 z-20 bg-[#F4B400] text-[#0B0B0B] px-3.5 py-1.5 rounded-sm font-mono text-[9px] uppercase font-extrabold tracking-widest shadow-xl select-none cursor-default"
+            >
               Est. STUDIO
-            </div>
+            </motion.div>
 
             {/* Minimal line details for artistic appeal */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] border border-[#241338]/20 pointer-events-none z-0 rounded-full" />

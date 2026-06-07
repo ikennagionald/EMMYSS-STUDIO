@@ -50,7 +50,8 @@ export default function WhyChooseUs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative rounded border border-[#241338]/60 bg-[#0B0B0BD0]/95 p-8 hover:border-[#F4B400]/40 hover:bg-[#1A1028]/25 transition-all duration-300 flex flex-col justify-between"
+                whileHover={{ y: -6, scale: 1.01 }}
+                className="group relative rounded border border-[#241338]/60 bg-[#0B0B0BD0]/95 p-8 hover:border-[#F4B400]/40 hover:bg-[#1A1028]/25 transition-all duration-300 flex flex-col justify-between cursor-default"
               >
                 <div>
                   

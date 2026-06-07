@@ -62,23 +62,27 @@ export default function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center justify-center"
+          className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto items-center justify-center pointer-events-auto"
         >
-          <a
+          <motion.a
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.98 }}
             href="#booking"
-            className="group relative flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0B0B0B] bg-[#F4B400] hover:bg-white hover:scale-[1.03] transition-all duration-300 shadow-xl shadow-[#F4B400]/10"
+            className="group relative flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0B0B0B] bg-[#F4B400] transition-colors focus:outline-none shadow-xl shadow-[#F4B400]/10"
           >
             <Calendar className="w-4 h-4 text-[#0B0B0B]" />
             Book a Session
-          </a>
+          </motion.a>
           
-          <a
+          <motion.a
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.98 }}
             href="#portfolio"
-            className="group flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded text-xs font-mono font-bold uppercase tracking-[0.15em] text-white border border-white/20 hover:border-[#F4B400] hover:bg-white/5 hover:scale-[1.03] transition-all duration-300"
+            className="group flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded text-xs font-mono font-bold uppercase tracking-[0.15em] text-white border border-white/20 hover:border-[#F4B400] hover:bg-white/5 transition-all duration-300 focus:outline-none"
           >
             <Grid className="w-4 h-4 text-[#F4B400] group-hover:rotate-45 transition-transform duration-300" />
             View Portfolio
-          </a>
+          </motion.a>
         </motion.div>
 
         {/* Subtle statistics / accolades in hero spacing to look authentic */}

@@ -82,13 +82,15 @@ export default function Navbar() {
             
             if (link.isCta) {
               return (
-                <a
+                <motion.a
                   key={link.name}
                   href={link.href}
-                  className="relative px-5 py-2.5 rounded text-xs font-mono font-bold uppercase tracking-wider text-[#0B0B0B] bg-[#F4B400] hover:bg-[#FAD161] hover:-translate-y-0.5 transition-all duration-300 shadow-md hover:shadow-[#F4B400]/20"
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="relative px-5 py-2.5 rounded text-xs font-mono font-bold uppercase tracking-wider text-[#0B0B0B] bg-[#F4B400] transition-all duration-300 shadow-md hover:shadow-[#F4B400]/25 focus:outline-none"
                 >
                   {link.name}
-                </a>
+                </motion.a>
               );
             }
 

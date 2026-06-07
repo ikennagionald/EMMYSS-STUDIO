@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Camera, Video, Palette, Check, Sparkles, AlertCircle } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { SERVICES } from "../data";
 
 export default function Services() {
@@ -43,45 +43,53 @@ export default function Services() {
 
           {/* Interactive filter caps to make it highly reactive */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
-            <button
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => setSelectedCategory("all")}
-              className={`px-5 py-2.5 rounded text-[10px] font-mono font-bold uppercase tracking-widest border transition-all duration-300 ${
+              className={`relative px-5 py-2.5 rounded text-[10px] font-mono font-bold uppercase tracking-widest border transition-all duration-300 focus:outline-none cursor-pointer ${
                 selectedCategory === "all"
-                  ? "bg-[#F4B400] text-[#0C0814] border-[#F4B400]"
+                  ? "bg-[#F4B400] text-[#0C0814] border-[#F4B400] font-extrabold"
                   : "bg-transparent text-[#CCCCCC] border-[#241338] hover:border-[#F4B400]/40"
               }`}
             >
               All Concepts
-            </button>
+            </motion.button>
             {SERVICES.map((serv) => (
-              <button
+              <motion.button
                 key={serv.id}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setSelectedCategory(serv.id)}
-                className={`px-5 py-2.5 rounded text-[10px] font-mono font-bold uppercase tracking-widest border transition-all duration-300 ${
+                className={`relative px-5 py-2.5 rounded text-[10px] font-mono font-bold uppercase tracking-widest border transition-all duration-300 focus:outline-none cursor-pointer ${
                   selectedCategory === serv.id
-                    ? "bg-[#F4B400] text-[#0C0814] border-[#F4B400]"
+                    ? "bg-[#F4B400] text-[#0C0814] border-[#F4B400] font-extrabold"
                     : "bg-transparent text-[#CCCCCC] border-[#241338] hover:border-[#F4B400]/40"
                 }`}
               >
                 {serv.title}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
 
         {/* Services Grid layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 items-stretch">
-          {filteredServices.map((service, index) => {
-            const IconComponent = categoryIcons[service.iconName] || Camera;
-            return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                className="group relative flex flex-col justify-between h-full rounded border border-[#241338] bg-[#0B0B0BD0]/90 p-8 hover:border-[#F4B400]/40 hover:bg-[#1A1028]/30 transition-all duration-500 shadow-xl overflow-hidden hover:shadow-[#F4B400]/5"
-              >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 items-stretch min-h-[300px]">
+          <AnimatePresence mode="popLayout">
+            {filteredServices.map((service, index) => {
+              const IconComponent = categoryIcons[service.iconName] || Camera;
+              return (
+                <motion.div
+                  key={service.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: 10 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                  className="group relative flex flex-col justify-between h-full rounded border border-[#241338] bg-[#0B0B0BD0]/90 p-8 hover:border-[#F4B400]/40 hover:bg-[#1A1028]/30 transition-all duration-500 shadow-xl overflow-hidden hover:shadow-[#F4B400]/5"
+                >
                 {/* Micro gold gradient leak inside block */}
                 <div className="absolute top-0 right-0 w-[150px] h-[150px] bg-gradient-to-br from-[#F4B400]/5 to-transparent rounded-full blur-2xl group-hover:from-[#F4B400]/10 transition-colors pointer-events-none" />
 
@@ -141,6 +149,7 @@ export default function Services() {
               </motion.div>
             );
           })}
+          </AnimatePresence>
         </div>
 
         {/* Custom package notification block */}
