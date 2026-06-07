@@ -1,0 +1,6 @@
+{
+  "name": "EMMYSS Studio",
+  "description": "Premium, modern photography, videography, and graphic design studio. Capturing unforgettable moments, creating stunning visuals, and helping brands stand out.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
